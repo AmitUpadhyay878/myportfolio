@@ -138,7 +138,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="tiles" aria-label="Development technologies">
+          <div className="tiles" aria-hidden="true">
             {heroColumns.map((column, i) => (
               <div className="tile-column" key={i}>
                 {[...column, column[0]].map((item, j) => (

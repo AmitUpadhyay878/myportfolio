@@ -54,16 +54,17 @@ export default function Projects() {
         </div>
 
         <div className="grid grid-cols-4 gap-4 max-[980px]:grid-cols-2 max-[560px]:gap-3">
-          {visible.map((project) => (
-            <article className="project-card" key={project.name}>
+          {visible?.map((project) => (
+            <article className="project-card" key={project?.name}>
               <div className="project-image">
-                <Artwork item={project.art} />
+                <Artwork item={project?.art} />
                 <a
+                title={project?.name}
                   className="project-link"
-                  href={project.url}
+                  href={project?.url}
                   target="_blank"
                   rel="noopener"
-                  aria-label={`Open ${project.name}`}
+                  aria-label={`Open ${project?.name}`}
                 >
                   <svg
                     width="15"
@@ -80,19 +81,19 @@ export default function Projects() {
                 </a>
               </div>
               <h3 className="mt-[14px] mb-2 text-[18px] font-semibold max-[560px]:text-[15px]">
-                {project.name}
+                {project?.name}
               </h3>
               <div className="flex justify-between gap-[10px] text-[12px] text-muted max-[560px]:text-[10px]">
                 <div>
                   Project Type
                   <strong className="mt-[3px] block text-[13px] font-semibold text-text max-[560px]:text-[11px]">
-                    {project.type}
+                    {project?.type}
                   </strong>
                 </div>
                 <div className="text-right">
                   Focus
                   <strong className="mt-[3px] block text-[13px] font-semibold text-text max-[560px]:text-[11px]">
-                    {project.stack}
+                    {project?.stack}
                   </strong>
                 </div>
               </div>

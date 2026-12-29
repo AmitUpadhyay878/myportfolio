@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #1a0e0e;
+  --color-card: #2a1c1c;
+  --color-line: #3a2a2a;
+  --color-red: #e8423f;
+  --color-text: #f6efec;
+  --color-muted: #a59a97;
+  --color-green: #53d687;
+  --font-sans: Urbanist, sans-serif;
+  --font-inter: Inter, sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: Urbanist, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+  }
+}
+
+/* ---------- shared layout ---------- */
+.wrap {
+  width: min(1140px, 100%);
+  margin: auto;
+  padding: 0 24px;
+}
+
+.section-pad {
+  padding: 70px 0;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 21px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: #fff6f2;
+  color: #1a0e0e;
+}
+
+.btn-primary:hover {
+  background: var(--color-red);
+  color: #fff;
+}
+
+.btn-secondary {
+  border: 1px solid #5a3a39;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-red);
+}
+
+.btn-dark {
+  background: #46302f;
+  color: var(--color-text);
+}
+
+.btn-dark:hover {
+  background: var(--color-red);
+}
+
+/* ---------- hero ---------- */
+.hero-bg {
+  background: radial-gradient(ellipse 70% 80% at 15% 20%, #4a1f1d 0%, transparent 60%),
+    linear-gradient(#1f0f0f, var(--color-bg));
+}
+
+.gradient-h1 {
+  background: linear-gradient(90deg, #fff, #b9a9a6);
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.gradient-h2 {
+  background: linear-gradient(90deg, #fff, #a89995);
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@keyframes floatColumn {
+  from {
+    transform: translateY(-30px);
+  }
+  to {
+    transform: translateY(30px);
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  height: 520px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent);
+}
+
+.tile-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: floatColumn 14s ease-in-out infinite alternate;
+}
+
+.tile-column:nth-child(2) {
+  margin-top: 40px;
+  animation-direction: alternate-reverse;
+}
+
+.tile-column:nth-child(3) {
+  margin-top: -20px;
+  animation-duration: 18s;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 0.85;
+}
+
+.tile svg,
+.project-image svg,
+.skill-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tile-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  background: rgba(20, 10, 10, 0.72);
+  font-size: 10px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- marquee ---------- */
+.marquee {
+  overflow: hidden;
+  margin-bottom: 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee.reverse .marquee-track {
+  animation-direction: reverse;
+  animation-duration: 46s;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.skill-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 205px;
+  padding: 12px 40px 12px 14px;
+  border-radius: 999px;
+  background: var(--color-card);
+}
+
+.skill-icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/* ---------- projects ---------- */
+.filter {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #2d1f1f;
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.filter:hover {
+  background: #41292a;
+}
+
+.filter.active {
+  background: #fff6f2;
+  color: #1a0e0e;
+}
+
+.project-card {
+  transition: transform 0.25s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 1;
+}
+
+.project-link {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(23, 11, 11, 0.72);
+  transition: background 0.2s;
+}
+
+.project-card:hover .project-link {
+  background: var(--color-red);
+}
+
+/* ---------- faq ---------- */
+.faq-item {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.faq-item button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 18px 0;
+  background: none;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.faq-item button svg {
+  flex: none;
+  transition: transform 0.25s;
+}
+
+.faq-item.open button svg {
+  transform: rotate(90deg);
+  color: var(--color-red);
+}
+
+.faq-item p {
+  max-height: 0;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  transition: max-height 0.3s;
+}
+
+.faq-item.open p {
+  max-height: 160px;
+  padding-bottom: 16px;
+}
+
+/* ---------- footer ---------- */
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 8px;
+  background: #2d1f1f;
+  transition: background 0.2s;
+}
+
+.socials a:hover {
+  background: var(--color-red);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px) {
+  .tiles {
+    height: 240px;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    padding: 0 18px;
+  }
+  .section-pad {
+    padding: 50px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-column,
+  .marquee-track {
+    animation: none;
+  }
+}
